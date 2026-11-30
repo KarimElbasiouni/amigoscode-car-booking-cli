@@ -10,8 +10,6 @@ import java.util.UUID;
 public class UserFakerDataAccessService implements UserDAO{
     private static final List<User> users;
     static {
-        System.out.println("CarBookingCLI: FAKER VERSION");
-        System.out.println("List of Generated Users:");
         users = new ArrayList<>();
         Faker faker = new Faker();
         for (int i = 0; i < 20; i++) {

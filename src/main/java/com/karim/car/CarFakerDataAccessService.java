@@ -1,6 +1,5 @@
 package com.karim.car;
 
-import com.karim.user.User;
 import net.datafaker.*;
 
 import java.math.BigDecimal;
