@@ -123,6 +123,7 @@ class CarBookingFileDataAccessServiceTest {
         // then
         assertThat(actualCarBooking).hasValue(carBooking);
     }
+
     @Test
     void canReturnEmptyOptionalWhenCarBookingIdDoesNotExist() {
         // given
