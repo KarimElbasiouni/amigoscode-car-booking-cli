@@ -39,8 +39,6 @@ class CarBookingServiceTest {
     @InjectMocks
     private CarBookingService underTest;
 
-    //NOTE TO SELF: When testing canBookCarWhenFieldsAreValid(), if startDate == endDate, the booking still goes through. Should this be accepted?
-    // or should the bookCar function be adjusted to reject same day start/end dates.
     @Test
     void canBookCarWhenFieldsAreValid() {
         // given
@@ -89,10 +87,10 @@ class CarBookingServiceTest {
         when(userService.getUserById(user.getId())).thenThrow(new RuntimeException("User does not exist"));
 
         // when & then
-        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
         assertThatThrownBy(() -> underTest.bookCar(user.getId(), car.getId(), startDate, endDate))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("User does not exist");
+        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
     }
 
     @Test
@@ -110,10 +108,10 @@ class CarBookingServiceTest {
         when(carService.getCarById(car.getId())).thenThrow(new RuntimeException("Car does not exist"));
 
         // when & then
-        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
         assertThatThrownBy(() -> underTest.bookCar(user.getId(), car.getId(), startDate, endDate))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Car does not exist");
+        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
     }
 
     @Test
@@ -145,6 +143,26 @@ class CarBookingServiceTest {
     }
 
     @Test
+    void canThrowExceptionWhenStartAndEndDateAreOnTheSameDay(){
+        // given
+        User user = new User(UUID.randomUUID(), "John");
+        Car car = new Car(UUID.randomUUID(),
+                "C0001",
+                BigDecimal.valueOf(99.99), Brand.MERCEDES, false);
+
+        LocalDate startDate = LocalDate.now();
+        LocalDate endDate = startDate;
+
+        when(userService.getUserById(user.getId())).thenReturn(user);
+        when(carService.getCarById(car.getId())).thenReturn(car);
+
+        // when & then
+        assertThatThrownBy(() -> underTest.bookCar(user.getId(), car.getId(), startDate, endDate))
+                .isInstanceOf(RuntimeException.class)
+                .hasMessage("Invalid Date Choice: Start and End Date must not be on the same day");
+        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
+    }
+    @Test
     void canThrowExceptionWhenStartDateIsInThePast(){
         // given
         User user = new User(UUID.randomUUID(), "John");
@@ -159,10 +177,10 @@ class CarBookingServiceTest {
         when(carService.getCarById(car.getId())).thenReturn(car);
 
         // when & then
-        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
         assertThatThrownBy(() -> underTest.bookCar(user.getId(), car.getId(), startDate, endDate))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Invalid Date Choice: Start Date must not be in the past");
+        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
     }
     @Test
     void canThrowExceptionWhenEndDateIsBeforeStartDate(){
@@ -179,10 +197,10 @@ class CarBookingServiceTest {
         when(carService.getCarById(car.getId())).thenReturn(car);
 
         // when & then
-        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
         assertThatThrownBy(() -> underTest.bookCar(user.getId(), car.getId(), startDate, endDate))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessage("Invalid Date Choice: Start Date must not be after End Date");
+        verify(carBookingDAO, never()).saveCarBooking(any(CarBooking.class));
     }
 
     @Test
