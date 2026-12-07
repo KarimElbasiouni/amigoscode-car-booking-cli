@@ -16,8 +16,10 @@ public class UserArrayDataAccessService implements UserDAO{
     static{
         users = new ArrayList<>();
         try(InputStream in = (UserArrayDataAccessService.class).getClassLoader().getResourceAsStream("users.csv");
-            CSVParser csvParser = CSVParser.parse(in, StandardCharsets.UTF_8, format)
+            CSVParser csvParser = CSVParser.parse(in, StandardCharsets.UTF_8, format);
+
         ){
+
             csvParser.stream()
                     .forEach(record->{
                             String id = record.get("id");
@@ -27,14 +29,17 @@ public class UserArrayDataAccessService implements UserDAO{
                                 System.out.println("[INFO] Skipped CSV record from with record number: " + record.getRecordNumber());
                                 return;
                             }
-                            users.add(new User(UUID.fromString(id), name));
+                            try {
+                                users.add(new User(UUID.fromString(id), name));
+
+                            }catch (IllegalArgumentException _){
+                                System.out.println("[INFO] Skipped CSV record with invalid UUID: "
+                                        + record.getRecordNumber());
+                            }
                     });
         } catch (IOException e) {
             throw new RuntimeException(e);
-        }catch (NullPointerException e){
-            throw new NullPointerException();
         }
-
     };
 
     public List<User> selectAllUsers(){
