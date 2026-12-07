@@ -15,11 +15,13 @@ public class CarBookingFileDataAccessService implements CarBookingDAO {
     private final File bookingsFile;
     private final File tempWritingFile;
 
-    {
-        bookingsFile = new File("bookings.dat");
-        numOfBookingsFile = new File("numOfBookings.dat");
+    public CarBookingFileDataAccessService(Path directory) {
+        bookingsFile = directory.resolve("bookings.dat").toFile();
+        numOfBookingsFile = directory.resolve("numOfBookings.dat").toFile();
+        tempWritingFile = directory.resolve("tempWriting.dat").toFile();
 
         try {
+            Files.createDirectories(directory);
             if(!bookingsFile.exists()){
                 bookingsFile.createNewFile();
             }
@@ -32,9 +34,6 @@ public class CarBookingFileDataAccessService implements CarBookingDAO {
                 loadCount.close();
             }
 
-            tempWritingFile = new File("tempWriting.dat");
-            tempWritingFile.createNewFile();
-            tempWritingFile.deleteOnExit();
 
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);

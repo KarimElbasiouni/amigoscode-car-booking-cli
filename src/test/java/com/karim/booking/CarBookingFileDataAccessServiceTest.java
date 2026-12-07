@@ -6,6 +6,7 @@ import com.karim.user.User;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -26,11 +27,11 @@ class CarBookingFileDataAccessServiceTest {
     private Car car;
     private CarBooking carBooking;
 
+    @TempDir
+    Path tempDir;
+
     @BeforeEach
     void setUp() throws IOException {
-        Files.deleteIfExists(Path.of("bookings.dat"));
-        Files.deleteIfExists(Path.of("numOfBookings.dat"));
-        Files.deleteIfExists(Path.of("tempWriting.dat"));
         user = new User(UUID.randomUUID(), "John");
         car = new Car(UUID.randomUUID(),
                 "C0001",
@@ -48,16 +49,10 @@ class CarBookingFileDataAccessServiceTest {
                 BookingStatus.ACTIVE,
                 bookedAt
         );
-        underTest = new CarBookingFileDataAccessService();
+        underTest = new CarBookingFileDataAccessService(tempDir);
 
     }
 
-    @AfterEach
-    void tearDown() throws IOException {
-        Files.deleteIfExists(Path.of("bookings.dat"));
-        Files.deleteIfExists(Path.of("numOfBookings.dat"));
-        Files.deleteIfExists(Path.of("tempWriting.dat"));
-    }
 
     @Test
     void canSaveCarBooking() {
