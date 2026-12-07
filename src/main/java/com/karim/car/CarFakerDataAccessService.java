@@ -20,7 +20,7 @@ public class CarFakerDataAccessService implements CarDAO{
                     new Car(
                             UUID.randomUUID(),
                             faker.numerify("C####"),
-                            new BigDecimal(Math.random()*100 + 50),
+                            BigDecimal.valueOf(Math.random()*100 + 50),
                             faker.options().option(Brand.class),
                             faker.bool().bool()
                     ));
