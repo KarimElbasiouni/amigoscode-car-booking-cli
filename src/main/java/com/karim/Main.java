@@ -6,6 +6,7 @@ import com.karim.booking.CarBookingFileDataAccessService;
 import com.karim.booking.CarBookingService;
 import com.karim.car.CarArrayDataAccessService;
 import com.karim.car.CarDAO;
+import com.karim.car.CarFakerDataAccessService;
 import com.karim.car.CarService;
 import com.karim.user.UserArrayDataAccessService;
 import com.karim.user.UserDAO;
@@ -21,7 +22,7 @@ public class Main {
 
 
     private final static UserDAO userDao = new UserFakerDataAccessService();
-    private final static CarDAO carDao = new CarArrayDataAccessService();
+    private final static CarDAO carDao = new CarFakerDataAccessService();
     private final static CarBookingDAO carBookingDao = new CarBookingArrayDataAccessService();
 
     private final static UserService userService = new UserService(userDao);
