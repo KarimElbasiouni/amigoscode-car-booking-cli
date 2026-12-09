@@ -12,6 +12,10 @@ public class CarBookingArrayDataAccessService implements CarBookingDAO {
         carBookings = new ArrayList<>();
     }
 
+    void clear(){
+        carBookings.clear();
+    }
+
     @Override
     public void saveCarBooking(CarBooking carBooking){
         carBookings.add(carBooking);

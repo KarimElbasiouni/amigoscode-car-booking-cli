@@ -102,7 +102,9 @@ public class CarBookingService {
 
     private void validateDates(LocalDate startDate, LocalDate endDate) throws IllegalArgumentException{
         LocalDate currentDate = LocalDate.now();
-
+        if(startDate.isEqual(endDate)){
+            throw new IllegalArgumentException("Invalid Date Choice: Start and End Date must not be on the same day");
+        }
         if(startDate.isBefore(currentDate)){
             throw new IllegalArgumentException("Invalid Date Choice: Start Date must not be in the past");
         }
