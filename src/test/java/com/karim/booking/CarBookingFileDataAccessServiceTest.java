@@ -55,7 +55,8 @@ class CarBookingFileDataAccessServiceTest {
         // given
         // when
         underTest.saveCarBooking(carBooking);
-        Optional<CarBooking> storedCarBooking = underTest.selectCarBookingById(carBooking.getId());
+        CarBookingFileDataAccessService secondDAO = new CarBookingFileDataAccessService(tempDir);
+        Optional<CarBooking> storedCarBooking = secondDAO.selectCarBookingById(carBooking.getId());
         // then
         assertThat(storedCarBooking).hasValue(carBooking);
     }
