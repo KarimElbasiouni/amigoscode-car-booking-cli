@@ -13,7 +13,7 @@ public class UserFakerDataAccessService implements UserDAO{
         users = new ArrayList<>();
         Faker faker = new Faker();
         for (int i = 0; i < 20; i++) {
-            users.add(new User(UUID.randomUUID(), faker.name().firstName() ));
+            users.add(new User(UUID.randomUUID(), faker.name().fullName() ));
         }
     }
     @Override
